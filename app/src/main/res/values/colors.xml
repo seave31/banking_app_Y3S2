@@ -45,4 +45,11 @@
     <color name="brass_gold_40">#66D4A15C</color>
     <color name="off_white_8">#14F3F1EA</color>
     <color name="off_white_18">#2EF3F1EA</color>
+
+    <!-- transaction rows -->
+    <color name="txn_in">#15803D</color>
+    <color name="txn_in_bg">#DCFCE7</color>
+    <color name="txn_out">#DC2626</color>
+    <color name="txn_out_bg">#FEE2E2</color>
+    <color name="txn_caption">#64748B</color>
 </resources>

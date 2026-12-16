@@ -1,90 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
+    android:background="@drawable/bg_transaction_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp"
-    android:paddingVertical="12dp">
+    android:padding="14dp">
 
-    <ImageView
-        android:id="@+id/icon_iv"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/bg_soft_icon_green"
-        android:padding="10dp"
-        android:src="@android:drawable/arrow_up_float"
-        android:tint="@color/soft_green_text" />
+    <!-- avatar with direction badge -->
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp">
 
+        <TextView
+            android:id="@+id/avatar_tv"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_txn_avatar_in"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:textColor="@color/txn_in"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            tools:text="D" />
+
+        <ImageView
+            android:id="@+id/direction_iv"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/bg_txn_badge_in"
+            android:importantForAccessibility="no"
+            android:padding="5dp"
+            android:src="@drawable/ic_txn_in" />
+    </FrameLayout>
+
+    <!-- sent to / received from + name -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/direction_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/txn_caption"
+            android:textSize="12sp"
+            tools:text="Received from" />
 
         <TextView
             android:id="@+id/from_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="From +1234567890"
-            android:textColor="@color/navy_text"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tran_date_txt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Mar 20"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textStyle="bold"
+            android:textColor="@color/textColor"
+            android:textSize="16sp"
+            tools:text="Dara Sok" />
     </LinearLayout>
 
+    <!-- amount + date -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="end"
         android:orientation="vertical">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/amount_txt"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <View
-                android:id="@+id/statusDot"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_dot_green" />
-
-            <TextView
-                android:id="@+id/amount_txt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_amount_chip_green"
-
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="2dp"
-                android:text="+$500.00"
-                android:fontFamily="sans-serif-medium"
-                android:shadowColor="@android:color/transparent"
-                android:shadowDx="0"
-                android:shadowDy="0"
-                android:shadowRadius="0"
-                android:textColor="@color/soft_green_text"
-                android:textSize="15sp"
-                android:textStyle="normal" />
-        </LinearLayout>
+            android:maxLines="1"
+            android:textStyle="bold"
+            android:textColor="@color/txn_in"
+            android:textSize="16sp"
+            tools:text="+$500.00" />
 
         <TextView
+            android:id="@+id/tran_date_txt"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Success"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:layout_marginTop="3dp"
+            android:maxLines="1"
+            android:textColor="@color/txn_caption"
+            android:textSize="12sp"
+            tools:text="20 Mar, 10:30 AM" />
     </LinearLayout>
 
 </LinearLayout>

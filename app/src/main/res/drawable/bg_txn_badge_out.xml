@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the stroke has the card color, so the badge looks cut out of the avatar -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/txn_out" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/background" />
+</shape>

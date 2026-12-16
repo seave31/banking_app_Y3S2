@@ -6,4 +6,11 @@
     <color name="textColor">#ffff</color>
     <color name="input_bg">#1B1B1B</color>
     <color name="input_stroke">#1B1B1B</color>
+
+    <!-- transaction rows -->
+    <color name="txn_in">#4ADE80</color>
+    <color name="txn_in_bg">#1F3B2A</color>
+    <color name="txn_out">#F87171</color>
+    <color name="txn_out_bg">#452727</color>
+    <color name="txn_caption">#A3AEBD</color>
 </resources>

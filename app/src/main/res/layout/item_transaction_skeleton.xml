@@ -3,38 +3,43 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
+    android:background="@drawable/bg_transaction_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp"
-    android:paddingVertical="12dp">
+    android:padding="14dp">
 
-    <!-- icon -->
+    <!-- avatar -->
     <View
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/bg_shimmer_placeholder" />
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_shimmer_circle" />
 
-    <!-- name and date -->
+    <!-- label and name -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
         <View
-            android:layout_width="130dp"
-            android:layout_height="14dp"
+            android:layout_width="64dp"
+            android:layout_height="10dp"
             android:background="@drawable/bg_shimmer_placeholder" />
 
         <View
-            android:layout_width="90dp"
-            android:layout_height="10dp"
+            android:layout_width="110dp"
+            android:layout_height="14dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/bg_shimmer_placeholder" />
     </LinearLayout>
 
-    <!-- amount and status -->
+    <!-- amount and date -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -43,11 +48,11 @@
 
         <View
             android:layout_width="72dp"
-            android:layout_height="16dp"
+            android:layout_height="14dp"
             android:background="@drawable/bg_shimmer_placeholder" />
 
         <View
-            android:layout_width="46dp"
+            android:layout_width="88dp"
             android:layout_height="10dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/bg_shimmer_placeholder" />

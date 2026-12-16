@@ -1,5 +1,6 @@
 package com.example.banking_app_y3s2.views.adapter;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -44,58 +45,44 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
         Transaction transaction = transactionList.get(position);
 
-        //transaction date
-        String dateStr = transaction.getCreatedAt();
+        //transaction date (short one for the row, full one for the detail sheet)
+        String shortDate = "";
+        String fullDate = "";
         try {
             SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'", Locale.getDefault());
             inputFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
 
-            Date date = inputFormat.parse(dateStr);
+            Date date = inputFormat.parse(transaction.getCreatedAt());
 
-            SimpleDateFormat outputFormat = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
-
-            String formatted = outputFormat.format(date);
-
-            holder.dateTv.setText(formatted);
-
+            shortDate = new SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(date);
+            fullDate = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(date);
         } catch (Exception e) {
             e.printStackTrace();
         }
+        holder.dateTv.setText(shortDate);
+        String sheetDate = fullDate;
 
-        //
-        if(transaction.getDirection().equals("outgoing")){
-            holder.fromTv.setText(transaction.getReceiver());
+        boolean outgoing = "outgoing".equals(transaction.getDirection());
+        Context context = holder.itemView.getContext();
 
-            //amount
-            String amount = "-$" + String.format("%.2f", transaction.getAmount());
-            holder.amountTv.setText(amount);
+        //the other person
+        String name = outgoing ? transaction.getReceiver() : transaction.getSender();
+        holder.directionTv.setText(outgoing ? R.string.sent_to : R.string.received_from);
+        holder.fromTv.setText(name);
 
-            //icon
-            holder.iconIv.setImageResource(android.R.drawable.arrow_down_float);
-            holder.iconIv.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_red_text));
-            holder.iconIv.setBackground(ContextCompat.getDrawable(holder.itemView.getContext(), R.drawable.bg_soft_icon_red));
-            //set color
-            holder.fromTv.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_red_text));
-            holder.amountTv.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_red_text));
-            holder.amountTv.setBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_red_bg));
-            //status dot
-            holder.statusDot.setBackground(ContextCompat.getDrawable(holder.itemView.getContext(), R.drawable.bg_dot_red));
-        }else {
-            holder.fromTv.setText(transaction.getSender());
-            //amount
-            holder.amountTv.setText("+$" + String.format("%.2f", transaction.getAmount()));
-            //icon
-            holder.iconIv.setImageResource(android.R.drawable.arrow_up_float);
-            holder.iconIv.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_green_text));
-            holder.iconIv.setBackground(ContextCompat.getDrawable(holder.itemView.getContext(), R.drawable.bg_soft_icon_green));
+        //avatar with first letter of the name
+        boolean hasName = name != null && !name.trim().isEmpty();
+        holder.avatarTv.setText(hasName ? name.trim().substring(0, 1).toUpperCase() : "?");
+        holder.avatarTv.setTextColor(ContextCompat.getColor(context, outgoing ? R.color.txn_out : R.color.txn_in));
+        holder.avatarTv.setBackgroundResource(outgoing ? R.drawable.bg_txn_avatar_out : R.drawable.bg_txn_avatar_in);
 
-            holder.fromTv.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_green_text));
-            holder.amountTv.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_green_text));
-            holder.amountTv.setBackgroundColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.soft_green_bg));
-            //status dot
-            holder.statusDot.setBackground(ContextCompat.getDrawable(holder.itemView.getContext(), R.drawable.bg_dot_green));
-        }
+        //direction badge
+        holder.directionIv.setImageResource(outgoing ? R.drawable.ic_txn_out : R.drawable.ic_txn_in);
+        holder.directionIv.setBackgroundResource(outgoing ? R.drawable.bg_txn_badge_out : R.drawable.bg_txn_badge_in);
 
+        //amount (only received money is green)
+        holder.amountTv.setText((outgoing ? "-$" : "+$") + String.format("%.2f", transaction.getAmount()));
+        holder.amountTv.setTextColor(ContextCompat.getColor(context, outgoing ? R.color.textColor : R.color.txn_in));
 
 
         //on click item
@@ -108,7 +95,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
 
             //pack data into a bundle
-            bundle.putString("date", holder.dateTv.getText().toString());
+            bundle.putString("date", sheetDate);
             bundle.putString("amount", "$" + String.format("%.2f", transaction.getAmount()));
             bundle.putString("sender", transaction.getSender());
             bundle.putString("receiver", transaction.getReceiver());
@@ -140,15 +127,17 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         TextView fromTv;
         TextView amountTv;
         TextView dateTv;
-        ImageView iconIv;
-        View statusDot;
+        TextView directionTv;
+        TextView avatarTv;
+        ImageView directionIv;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             fromTv = itemView.findViewById(R.id.from_tv);
             amountTv = itemView.findViewById(R.id.amount_txt);
             dateTv = itemView.findViewById(R.id.tran_date_txt);
-            iconIv = itemView.findViewById(R.id.icon_iv);
-            statusDot = itemView.findViewById(R.id.statusDot);
+            directionTv = itemView.findViewById(R.id.direction_tv);
+            avatarTv = itemView.findViewById(R.id.avatar_tv);
+            directionIv = itemView.findViewById(R.id.direction_iv);
         }
     }
 
