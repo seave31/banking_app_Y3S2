@@ -16,6 +16,7 @@ import com.example.banking_app_y3s2.R;
 import com.example.banking_app_y3s2.databinding.ActivityMainBinding;
 import com.example.banking_app_y3s2.utils.SessionManager;
 import com.example.banking_app_y3s2.viewModel.AuthViewModel;
+import com.onesignal.OneSignal;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
@@ -71,6 +72,8 @@ public class MainActivity extends AppCompatActivity {
 
                     SessionManager sessionManager = new SessionManager(this);
                     sessionManager.saveUser(token, name, accountNumber);
+
+                    OneSignal.login(String.valueOf(data.getUser().getId()));
 
                     Toast.makeText(MainActivity.this, "Login Success", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(this, DashboardActivity.class);

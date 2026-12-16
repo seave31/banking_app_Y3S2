@@ -177,6 +177,8 @@ public class SendFragment extends Fragment {
     private void loadBalance (){
         String token = "Bearer " + sessionManager.getToken();
         userViewModel.getCurrentUser(token).observe(getViewLifecycleOwner(), data -> {
+            //response arrived (success or fail), so stop loading effect
+            hideBalanceShimmer();
             if (data == null) {
                 return;
             }
@@ -195,6 +197,17 @@ public class SendFragment extends Fragment {
 
         });
     }
+
+    private void hideBalanceShimmer() {
+        binding.balanceShimmer.stopShimmer();
+        binding.balanceShimmer.setVisibility(View.GONE);
+        //placeholder if there is no balance yet (a failed refresh keeps the old one)
+        if (binding.balanceTxt.getText().length() == 0) {
+            binding.balanceTxt.setText("--");
+        }
+        binding.balanceTxt.setVisibility(View.VISIBLE);
+    }
+
     private void clearFields() {
         binding.accountNumberEt.setText("");
         binding.amountEt.setText("");

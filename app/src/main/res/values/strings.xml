@@ -111,4 +111,7 @@
     </string-array>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- OneSignal App ID -->
+    <string name="onesignal_app_id" translatable="false">YOUR_ONESIGNAL_APP_ID</string>
 </resources>

@@ -115,13 +115,36 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/money_amount_tv"
+                    <FrameLayout
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/textColor"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
+                        android:layout_height="wrap_content">
+
+                        <!-- invisible (not gone) so it reserves the row height while loading -->
+                        <TextView
+                            android:id="@+id/money_amount_tv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/textColor"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            android:visibility="invisible" />
+
+                        <com.facebook.shimmer.ShimmerFrameLayout
+                            android:id="@+id/balance_shimmer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            app:shimmer_auto_start="true"
+                            app:shimmer_base_alpha="0.3"
+                            app:shimmer_duration="1200"
+                            app:shimmer_highlight_alpha="0.7">
+
+                            <View
+                                android:layout_width="160dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_shimmer_placeholder" />
+                        </com.facebook.shimmer.ShimmerFrameLayout>
+                    </FrameLayout>
 
                     <ImageView
                         android:layout_width="22dp"

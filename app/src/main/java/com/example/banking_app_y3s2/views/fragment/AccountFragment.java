@@ -17,16 +17,15 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.banking_app_y3s2.R;
+import com.facebook.shimmer.ShimmerFrameLayout;
 import com.example.banking_app_y3s2.network.RetrofitInstance;
 import com.example.banking_app_y3s2.databinding.FragmentAccountBinding;
 import com.example.banking_app_y3s2.models.LogoutResponse;
 import com.example.banking_app_y3s2.utils.SessionManager;
+import com.onesignal.OneSignal;
 import com.example.banking_app_y3s2.viewModel.UserViewModel;
 import com.example.banking_app_y3s2.views.activity.LanguageActivity;
 import com.example.banking_app_y3s2.views.activity.MainActivity;
-
-import org.w3c.dom.Text;
-
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -47,6 +46,7 @@ public class AccountFragment extends Fragment {
         View view = binding.getRoot(); //get the root view of the binding
         TextView accNumTxt = view.findViewById(R.id.acc_num_txt);
         TextView balanceTxt = view.findViewById(R.id.balance_txt);
+        ShimmerFrameLayout balanceShimmer = view.findViewById(R.id.balance_shimmer);
         TextView phoneTxt = view.findViewById(R.id.phoneTxt);
         TextView emailTxt = view.findViewById(R.id.acc_email_txt);
 
@@ -66,6 +66,12 @@ public class AccountFragment extends Fragment {
         binding.profileIconTxt.setText(String.valueOf(name.charAt(0)));
 
         userViewModel.getCurrentUser(token).observe(getViewLifecycleOwner(), data -> {
+            //response arrived (success or fail), so stop loading effect
+            balanceShimmer.stopShimmer();
+            balanceShimmer.setVisibility(View.GONE);
+            balanceTxt.setText("--"); //replaced below if there is a balance
+            balanceTxt.setVisibility(View.VISIBLE);
+
             if (data == null) {
                 Toast.makeText(requireContext(), "No data", Toast.LENGTH_SHORT).show();
                 return;
@@ -124,6 +130,9 @@ public class AccountFragment extends Fragment {
                     editor.remove("name");
                     editor.remove("acc_number");
                     editor.apply();
+
+                    // OneSignal Logout
+                    OneSignal.logout();
 
                     //redirect to login page
                     Intent intent = new Intent(getContext(), MainActivity.class);

@@ -1,6 +1,7 @@
 package com.example.banking_app_y3s2.views.activity;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -10,15 +11,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.banking_app_y3s2.R;
+import com.example.banking_app_y3s2.utils.LocaleHelper;
 import com.example.banking_app_y3s2.views.fragment.AccountFragment;
 import com.example.banking_app_y3s2.views.fragment.HistoryFragment;
 import com.example.banking_app_y3s2.views.fragment.HomeFragment;
-import com.example.banking_app_y3s2.utils.LocaleHelper;
-import com.example.banking_app_y3s2.R;
 import com.example.banking_app_y3s2.views.fragment.SendFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class DashboardActivity extends AppCompatActivity {
+
+    private BottomNavigationView bottomNav;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,20 +29,19 @@ public class DashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
 
+        bottomNav = findViewById(R.id.bottomNav);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.dashboardRoot), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(0, systemBars.top, 0, 0);
-            BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNav);
-            bottomNavigationView.setPadding(
-                    bottomNavigationView.getPaddingLeft(),
-                    bottomNavigationView.getPaddingTop(),
-                    bottomNavigationView.getPaddingRight(),
+            bottomNav.setPadding(
+                    bottomNav.getPaddingLeft(),
+                    bottomNav.getPaddingTop(),
+                    bottomNav.getPaddingRight(),
                     systemBars.bottom
             );
             return insets;
         });
-
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
 
         if (savedInstanceState == null) {
             replaceFragment(new HomeFragment());
@@ -66,30 +68,38 @@ public class DashboardActivity extends AppCompatActivity {
             return false;
         });
 
-        //after scanning
-        String openFragment = getIntent().getStringExtra("open_fragment"); //holds value "send"
-        if ("send".equals(openFragment)) {
+        handleIntentNavigation(getIntent());
+    }
 
-            //change the bottom tab
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIntentNavigation(intent);
+    }
+
+    private void handleIntentNavigation(Intent intent) {
+        if (intent == null) return;
+
+        String openFragment = intent.getStringExtra("open_fragment");
+        if ("send".equals(openFragment)) {
             bottomNav.setSelectedItemId(R.id.nav_send);
 
             SendFragment sendFragment = new SendFragment();
             Bundle bundle = new Bundle();
-            bundle.putString("account_number", getIntent().getStringExtra("account_number"));
-            bundle.putString("username", getIntent().getStringExtra("username"));
-            sendFragment.setArguments(bundle); //pass data to send fragment
+            bundle.putString("account_number", intent.getStringExtra("account_number"));
+            bundle.putString("username", intent.getStringExtra("username"));
+            sendFragment.setArguments(bundle);
 
-            //removes current fragment and puts SendFragment in the container(change fragment)
             getSupportFragmentManager()
                     .beginTransaction()
                     .replace(R.id.dashboardContainer, sendFragment)
                     .commit();
+        } else if ("history".equals(openFragment)) {
+            bottomNav.setSelectedItemId(R.id.nav_history);
+            replaceFragment(new HistoryFragment());
         }
     }
-
-//    private void openSendFragment() {
-//
-//    }
 
     private void replaceFragment(Fragment fragment) {
         getSupportFragmentManager()

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
@@ -27,14 +28,37 @@
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
-        <TextView
-            android:id="@+id/balance_txt"
+        <FrameLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="@color/textColor"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_height="wrap_content">
+
+            <!-- invisible (not gone) so it reserves the row height while loading -->
+            <TextView
+                android:id="@+id/balance_txt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/textColor"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
+
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/balance_shimmer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                app:shimmer_auto_start="true"
+                app:shimmer_base_alpha="0.3"
+                app:shimmer_duration="1200"
+                app:shimmer_highlight_alpha="0.7">
+
+                <View
+                    android:layout_width="90dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/bg_shimmer_placeholder" />
+            </com.facebook.shimmer.ShimmerFrameLayout>
+        </FrameLayout>
     </LinearLayout>
 
 </LinearLayout>

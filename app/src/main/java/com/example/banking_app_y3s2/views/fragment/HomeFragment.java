@@ -62,13 +62,17 @@ public class HomeFragment extends Fragment {
 
         //get user data from api
         viewModel.getCurrentUser(token).observe(getViewLifecycleOwner(), data -> {
+            //response arrived (success or fail), so stop loading effect
+            hideBalanceShimmer();
 
             if (data == null) {
+                binding.moneyAmountTv.setText("--");
                 Toast.makeText(requireContext(), "No data", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (data.getAccount() == null) {
+                binding.moneyAmountTv.setText("--");
                 Toast.makeText(requireContext(), "Account not found", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -194,5 +198,11 @@ public class HomeFragment extends Fragment {
 
 
         return binding.getRoot();
+    }
+
+    private void hideBalanceShimmer() {
+        binding.balanceShimmer.stopShimmer();
+        binding.balanceShimmer.setVisibility(View.GONE);
+        binding.moneyAmountTv.setVisibility(View.VISIBLE);
     }
 }
