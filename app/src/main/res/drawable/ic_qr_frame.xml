@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- four rounded corner brackets around the qr code -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="264dp"
+    android:height="264dp"
+    android:viewportWidth="264"
+    android:viewportHeight="264">
+    <path
+        android:pathData="M2,46 V30 A28,28 0 0 1 30,2 H46 M218,2 H234 A28,28 0 0 1 262,30 V46 M262,218 V234 A28,28 0 0 1 234,262 H218 M46,262 H30 A28,28 0 0 1 2,234 V218"
+        android:strokeWidth="4"
+        android:strokeColor="@color/brand_teal_mid"
+        android:strokeLineCap="round" />
+</vector>

@@ -80,6 +80,8 @@
     <string name="kh">Khmer</string>
     <string name="acc_not_found">Account not found</string>
     <string name="qr_des">Show or share this QR code for others to scan and transfer money to your account</string>
+    <string name="close">Close</string>
+    <string name="qr_code">QR code</string>
     <string name="change_pin">Change PIN, biometrics</string>
     <string name="manage_preferences">Manage preferences</string>
     <string name="sent_to">Sent to</string>

@@ -80,6 +80,8 @@
     <string name="kh">ខ្មែរ</string>
     <string name="acc_not_found">រកមិនឃើញគណនីទេ</string>
     <string name="qr_des">បង្ហាញ ឬចែករំលែកលេខកូដ QR នេះសម្រាប់អ្នកដទៃដើម្បីស្កេន និងផ្ទេរប្រាក់ទៅគណនីរបស់អ្នក</string>
+    <string name="close">បិទ</string>
+    <string name="qr_code">កូដ QR</string>
     <string name="change_pin">ប្តូរលេខសម្ងាត់, ជីវមាត្រ</string>
     <string name="manage_preferences">គ្រប់គ្រងចំណូលចិត្ត</string>
     <string name="sent_to">បានផ្ញើទៅ</string>

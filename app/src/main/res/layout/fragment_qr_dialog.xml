@@ -1,33 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="20dp"
+    android:background="@drawable/bg_qr_dialog"
+    android:scrollbars="none"
     tools:context=".views.fragment.QrDialogFragment">
 
-    <TextView
-        android:id="@+id/user_acc_name_tv"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Scan to Pay"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/qr_des"
-        android:layout_marginBottom="16dp"
-        android:textColor="@color/textColor"/>
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
 
-    <ImageView
-        android:id="@+id/qr_iv"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:src="@drawable/bg_avatar_circle"
-        android:contentDescription="QR Code"/>
+        <!-- header: who receives the money -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashboard_header"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="20dp">
 
-</LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/user_acc_name_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="Full Name" />
+
+                <TextView
+                    android:id="@+id/qr_acc_number_tv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:textColor="@color/header_subtitle"
+                    android:textSize="14sp"
+                    tools:text="000123456" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/close_iv"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_qr_close"
+                android:clickable="true"
+                android:contentDescription="@string/close"
+                android:focusable="true"
+                android:padding="13dp"
+                android:src="@drawable/ic_close_24" />
+        </LinearLayout>
+
+        <!-- qr code -->
+        <FrameLayout
+            android:layout_width="264dp"
+            android:layout_height="264dp"
+            android:layout_marginTop="28dp">
+
+            <ImageView
+                android:id="@+id/qr_frame_iv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_qr_frame" />
+
+            <FrameLayout
+                android:id="@+id/qr_panel"
+                android:layout_width="236dp"
+                android:layout_height="236dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_qr_panel">
+
+                <ImageView
+                    android:id="@+id/qr_iv"
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/qr_code" />
+
+                <!-- small enough for the qr error correction to recover -->
+                <TextView
+                    android:id="@+id/qr_badge_tv"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_qr_badge"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/white"
+                    android:textSize="17dp"
+                    android:textStyle="bold"
+                    tools:text="F" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="28dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="28dp"
+            android:alpha="0.7"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/qr_des"
+            android:textColor="@color/textColor"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>
