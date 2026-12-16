@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,8 +39,17 @@ public class HistoryFragment extends Fragment {
 
         //get data from api
         viewModel.getTransactionHistory(token).observe(getViewLifecycleOwner(), data->{
+            //response arrived (success or fail), so hide skeleton rows
+            binding.historyShimmer.stopShimmer();
+            binding.historyShimmer.setVisibility(View.GONE);
+
             if(data != null){
                 binding.recyclerView.setAdapter(new TransactionAdapter(data));
+                //fade the real list in
+                binding.recyclerView.setAlpha(0f);
+                binding.recyclerView.animate().alpha(1f).setDuration(300).start();
+            } else {
+                Toast.makeText(requireContext(), "Failed to load transactions", Toast.LENGTH_SHORT).show();
             }
         });
 
